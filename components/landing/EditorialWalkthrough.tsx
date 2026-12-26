@@ -297,7 +297,8 @@ export function EditorialWalkthrough() {
     setActiveIdx(idx);
     const st = stRef.current;
     if (isPinnedMode && st) {
-      const targetY = st.start + (st.end - st.start) * ACTS[idx].progressPoint;
+      const target = ACTS[idx] ?? ACTS[0]!;
+      const targetY = st.start + (st.end - st.start) * target.progressPoint;
       window.scrollTo({ top: targetY, behavior: "smooth" });
     }
   };
@@ -319,7 +320,7 @@ export function EditorialWalkthrough() {
     cam.style.setProperty("--tilt-x", "0deg");
   };
 
-  const currentAct = ACTS[activeIdx];
+  const currentAct = ACTS[activeIdx] ?? ACTS[0]!;
 
   return (
     <section

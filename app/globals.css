@@ -1,53 +1,215 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-serif: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-sans: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-bengali: var(--font-noto-bengali), "Noto Sans Bengali", sans-serif;
+  --font-devanagari: var(--font-noto-devanagari), "Noto Sans Devanagari", sans-serif;
+  --font-pixel: var(--font-silkscreen), "Silkscreen", monospace;
+
+  --color-ivory: #faf7f2;
+  --color-parchment: #f2ece3;
+  --color-ink: #171a3d;
+  --color-slate: #525878;
+  --color-twilight: #1b1e4b;
+  --color-midnight: #121436;
+  --color-tangerine: #f26e22;
+  --color-tangerine-hover: #ff8238;
+  --color-marigold: #f5c451;
+  --color-listen-bg: #0e1126;
+  --color-listen-accent: #ff7a2f;
+}
+
 :root {
+  --surface-editorial: #faf7f2;
+  --surface-parchment: #f2ece3;
+  --surface-card: #ffffff;
+  --ink-primary: #171a3d;
+  --ink-muted: #525878;
+  --border-hairline: rgba(23, 26, 61, 0.12);
+  --surface-twilight: #1b1e4b;
+  --surface-midnight: #121436;
+  --accent-tangerine: #f26e22;
+  --accent-tangerine-hover: #ff8238;
+  --accent-marigold: #f5c451;
+}
+
+html {
+  background-color: var(--surface-editorial);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--surface-editorial);
+  color: var(--ink-primary);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.03em;
+}
+
+.font-bn {
+  font-family: var(--font-bengali);
+}
+
+.font-hi {
+  font-family: var(--font-devanagari);
+}
+
+.font-pixel-badge {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.06em;
+}
+
+/* Subtle archival film grain overlay (sighted hero/editorial only, never on /listen) */
+.film-grain {
+  position: relative;
+}
+
+.film-grain::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.85) 0.6px, transparent 0.6px);
+  background-size: 4px 4px;
+  mix-blend-mode: overlay;
+  z-index: 1;
+}
+
+.film-grain-dark::after {
+  background-image: radial-gradient(rgba(23, 26, 61, 0.7) 0.55px, transparent 0.55px);
+  mix-blend-mode: multiply;
+}
+
+/* Archival Polaroid card elevation */
+.archival-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(23, 26, 61, 0.12);
+  box-shadow: 0 12px 32px -18px rgba(23, 26, 61, 0.18), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.archival-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -20px rgba(23, 26, 61, 0.24), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.glass-dark {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+}
+
+/* Skeleton shimmer */
+@keyframes smriti-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(23, 26, 61, 0.05) 25%,
+    rgba(23, 26, 61, 0.11) 50%,
+    rgba(23, 26, 61, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: smriti-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Waveform bars animation */
+@keyframes smriti-wave {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.wave-bar {
+  transform-origin: center bottom;
+  animation: smriti-wave 1.1s ease-in-out infinite;
+}
+
+/* Focus rings tuned for high visibility */
+:focus-visible {
+  outline: 2px solid #f26e22;
+  outline-offset: 2px;
+}
+
+.listen-surface {
+  font-family: var(--font-sans);
+  scroll-behavior: auto;
+}
+
+.listen-surface :focus-visible {
+  outline: 3px solid #ff7a2f;
+  outline-offset: 3px;
+}
+
+/* Strictly respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* =====================================================================
+   Smriti Editorial Landing Page Utilities (from Smriti_LandingPage)
+   Scoped cleanly so /listen remains completely free of grain/blur/motion
+   ===================================================================== */
+.landing-root {
   --paper: #f4efe6;
   --paper-warm: #ece4d7;
   --paper-card: #fbf8f3;
   --ink: #151624;
   --ink-soft: #4e4b5c;
-  --ink-rule: rgba(21, 22, 36, 0.14);
   --night: #121324;
-  --night-elevated: #1a1b31;
-  --night-ink: #f4efe6;
-  --night-muted: #aba8ba;
-  --night-rule: rgba(244, 239, 230, 0.14);
   --saffron: #c94b1a;
   --saffron-bright: #e56a32;
-  --saffron-ink: #a83c12;
   --brass: #c9963b;
   --brass-soft: #e6bf70;
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-paper: var(--paper);
-  --color-paper-warm: var(--paper-warm);
-  --color-ink: var(--ink);
-  --color-night: var(--night);
-  --color-saffron: var(--saffron);
-  --color-brass: var(--brass);
-  --font-display: var(--font-display), "Instrument Serif", Georgia, serif;
-  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-bengali: var(--font-bengali), "Noto Serif Bengali", Georgia, serif;
-  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+.landing-root .font-editorial {
+  font-family: var(--font-display), "Instrument Serif", Georgia, serif;
+  letter-spacing: -0.02em;
 }
 
-html {
-  scroll-behavior: smooth;
-  background-color: var(--paper);
-  color: var(--ink);
+.font-bangla {
+  font-family: var(--font-bengali), "Noto Serif Bengali", Georgia, serif;
 }
 
-body {
-  background-color: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
-  overflow-x: hidden;
-  text-rendering: optimizeLegibility;
+.font-code {
+  font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 
-/* Tactile fine archival paper grain (pure inline SVG data-URI, zero external assets) */
 .paper-grain {
   position: fixed;
   inset: 0;
@@ -59,42 +221,20 @@ body {
   background-size: 200px 200px;
 }
 
-/* Accessible high-contrast focus indicator */
-:where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--saffron);
-  outline-offset: 4px;
-}
-
-/* Editorial serif utility */
-.font-editorial {
-  font-family: var(--font-display), "Instrument Serif", Georgia, serif;
-}
-
-.font-bangla {
-  font-family: var(--font-bengali), "Noto Serif Bengali", Georgia, serif;
-}
-
-.font-code {
-  font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
-}
-
-/* Subtle candlelight radial wash on the warm paper hero */
 .hero-ivory-wash {
-  background-color: var(--paper);
+  background-color: #f4efe6;
   background-image:
     radial-gradient(ellipse 56% 52% at 78% 44%, rgba(201, 75, 26, 0.095) 0%, rgba(201, 150, 59, 0.05) 42%, transparent 72%),
     radial-gradient(ellipse 46% 48% at 14% 85%, rgba(21, 22, 36, 0.04) 0%, transparent 66%);
 }
 
-/* Deep velvety nocturnal Sarvam-soul section wash */
 .night-velvet {
-  background-color: var(--night);
+  background-color: #121324;
   background-image:
     radial-gradient(ellipse 55% 48% at 50% 0%, rgba(201, 75, 26, 0.14) 0%, transparent 68%),
     radial-gradient(ellipse 44% 48% at 88% 92%, rgba(201, 150, 59, 0.09) 0%, transparent 70%);
 }
 
-/* Tactile museum archival print frame */
 .archival-print {
   background-color: #fcfaf6;
   box-shadow:
@@ -103,7 +243,6 @@ body {
     0 32px 64px -24px rgba(21, 22, 36, 0.22);
 }
 
-/* Brushed obsidian analog tape deck */
 .tape-deck-chassis {
   background: linear-gradient(180deg, #1b1c30 0%, #111220 100%);
   border: 1px solid rgba(244, 239, 230, 0.12);
@@ -112,7 +251,6 @@ body {
     0 24px 60px -22px rgba(10, 11, 22, 0.65);
 }
 
-/* Luxury animated hairline underline link */
 .link-editorial {
   position: relative;
   display: inline-flex;
@@ -130,7 +268,7 @@ body {
   background-color: currentColor;
   transform: scaleX(1);
   transform-origin: left;
-  transition: transform 360ms var(--ease-lux), opacity 360ms var(--ease-lux);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .link-editorial:hover::after {
@@ -138,14 +276,13 @@ body {
   opacity: 0.55;
 }
 
-/* Primary luxury pill button */
 .cta-pill {
   position: relative;
   overflow: hidden;
   transition:
-    transform 320ms var(--ease-lux),
-    background-color 280ms var(--ease-lux),
-    box-shadow 320ms var(--ease-lux);
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cta-pill:hover {
@@ -153,17 +290,12 @@ body {
   box-shadow: 0 14px 34px -12px rgba(201, 75, 26, 0.52);
 }
 
-.cta-pill:active {
-  transform: translateY(0);
-}
-
-/* Editorial scroll reveals */
 .reveal {
   opacity: 0;
   transform: translateY(26px);
   transition:
-    opacity 880ms var(--ease-lux),
-    transform 880ms var(--ease-lux);
+    opacity 880ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 880ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
@@ -172,29 +304,18 @@ body {
 }
 
 @keyframes hero-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .hero-rise {
   opacity: 0;
-  animation: hero-fade-up 950ms var(--ease-lux) forwards;
+  animation: hero-fade-up 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Smooth analog reel rotation */
 @keyframes analog-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .reel-turn {
@@ -203,60 +324,36 @@ body {
   transform-origin: center;
 }
 
-/* Serene horizontal harmonic wave drift */
 @keyframes wave-glide {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .wave-glide {
   animation: wave-glide 16s linear infinite;
 }
 
-/* Gentle breathing pulse dot */
 @keyframes soft-breathe {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.84);
-  }
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.84); }
 }
 
 .breathe-dot {
   animation: soft-breathe 2.6s ease-in-out infinite;
 }
 
-/* Concentric acoustic ring expansion for /listen mockup */
 @keyframes acoustic-expand {
-  0% {
-    transform: scale(0.86);
-    opacity: 0.65;
-  }
-  100% {
-    transform: scale(1.75);
-    opacity: 0;
-  }
+  0% { transform: scale(0.86); opacity: 0.65; }
+  100% { transform: scale(1.75); opacity: 0; }
 }
 
 .acoustic-ring {
   animation: acoustic-expand 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
-/* Subtle horizontal meter bar breathing */
 @keyframes level-sway {
-  0%, 100% {
-    transform: scaleY(0.28);
-  }
-  50% {
-    transform: scaleY(1);
-  }
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
 }
 
 .level-bar-playing {
@@ -264,51 +361,15 @@ body {
   animation: level-sway 0.95s ease-in-out infinite;
 }
 
-/* Modal soft reveal */
 @keyframes dialog-bloom {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .dialog-bloom {
-  animation: dialog-bloom 260ms var(--ease-lux) forwards;
+  animation: dialog-bloom 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Strictly honor prefers-reduced-motion */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .reveal,
-  .hero-rise,
-  .dialog-bloom {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .reel-turn,
-  .wave-glide,
-  .breathe-dot,
-  .acoustic-ring,
-  .level-bar-playing {
-    animation: none !important;
-  }
-
-  * {
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* 3D Pinned Scroll Walkthrough Stage Utilities */
 .wt-perspective {
   perspective: 1900px;
   perspective-origin: 50% 46%;
@@ -351,6 +412,12 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .hero-rise,
+  .dialog-bloom {
+    opacity: 1 !important;
+    transform: none !important;
+  }
   .wt-camera {
     transform: none !important;
   }

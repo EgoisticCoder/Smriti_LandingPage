@@ -1,11 +1,23 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
+  Fraunces,
   Instrument_Serif,
-  Plus_Jakarta_Sans,
-  Noto_Serif_Bengali,
   JetBrains_Mono,
+  Noto_Sans_Bengali,
+  Noto_Sans_Devanagari,
+  Noto_Serif_Bengali,
+  Plus_Jakarta_Sans,
+  Silkscreen,
+  Space_Grotesk,
 } from "next/font/google";
 import "./globals.css";
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
+  axes: ["opsz", "SOFT"],
+});
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
@@ -18,7 +30,20 @@ const instrumentSerif = Instrument_Serif({
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const notoBengali = Noto_Sans_Bengali({
+  subsets: ["bengali"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-noto-bengali",
   display: "swap",
 });
 
@@ -29,6 +54,13 @@ const notoSerifBengali = Noto_Serif_Bengali({
   display: "swap",
 });
 
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-noto-devanagari",
+  display: "swap",
+});
+
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
@@ -36,10 +68,38 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const silkscreen = Silkscreen({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-silkscreen",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Smriti (স্মৃতি) — Voice-first family memory archive",
+  title: {
+    default: "Smriti (স্মৃতি) — Speak once. Hear them forever.",
+    template: "%s · Smriti (স্মৃতি)",
+  },
   description:
-    "Preserve family stories in 30 seconds. Elders ask about half-remembered days by voice and hear the real recording back.",
+    "A voice-first living family memory archive, oral history platform, and relationship-aware calendar built with Sarvam AI.",
+  applicationName: "Smriti",
+  keywords: [
+    "Smriti",
+    "family memory archive",
+    "oral history",
+    "voice-first",
+    "Sarvam AI",
+    "accessibility",
+    "Bengali",
+    "Hindi",
+    "Indian families",
+  ],
+};
+
+export const viewport: Viewport = {
+  themeColor: "#F4EFE6",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -50,9 +110,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${notoSerifBengali.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${instrumentSerif.variable} ${plusJakartaSans.variable} ${spaceGrotesk.variable} ${notoBengali.variable} ${notoSerifBengali.variable} ${notoDevanagari.variable} ${jetbrainsMono.variable} ${silkscreen.variable}`}
     >
-      <body className="min-h-full bg-[#F4EFE6] text-[#151624] font-sans selection:bg-[#C94B1A] selection:text-[#FAF7F2]">
+      <body className="min-h-screen bg-ivory text-ink antialiased selection:bg-tangerine/20 selection:text-ink">
         {children}
       </body>
     </html>

@@ -13,6 +13,7 @@ import {
   RevealOnScroll,
   ScrollProgressRail,
 } from "@/components/landing/RevealOnScroll";
+import { SandboxTrigger } from "@/components/landing/SandboxTrigger";
 
 const TRUST_ITEMS = [
   {
@@ -24,13 +25,13 @@ const TRUST_ITEMS = [
   {
     roman: "II.",
     title: "Private & Isolated",
-    body: "Family-scoped isolation, private signed media URLs, single-use 48h reply tokens, and full memory + cache deletion.",
+    body: "Family-scoped RLS isolation, EXIF stripping on device, private signed media URLs, single-use 48h reply tokens, and full memory + cache deletion.",
     kind: "lock" as const,
   },
   {
     roman: "III.",
     title: "Built for Low Vision",
-    body: "Inside the app, /listen switches to large high-contrast controls, aria-live announcements, and gentle Web Audio earcons.",
+    body: "Inside the app, /listen switches to large high-contrast controls, aria-live announcements, Spacebar/hold-or-tap mic, and gentle Web Audio earcons.",
     kind: "vision" as const,
   },
 ];
@@ -43,8 +44,7 @@ function TrustEmblem({ kind }: { kind: "voice" | "lock" | "vision" }) {
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#F4EFE6] text-[#151624]">
-      {/* Subtle archival cotton paper grain */}
+    <div className="landing-root relative min-h-screen flex flex-col bg-[#F4EFE6] text-[#151624]">
       <div className="paper-grain" aria-hidden="true" />
 
       {/* 1. Minimalist Floating Header */}
@@ -61,15 +61,12 @@ export default function HomePage() {
             <span className="font-editorial text-[29px] leading-none tracking-[-0.02em] text-[#151624] group-hover:text-[#C94B1A] transition-colors">
               smriti
             </span>
-            <span
-              lang="bn"
-              className="font-bangla text-[14px] text-[#4E4B5C]"
-            >
+            <span lang="bn" className="font-bangla text-[14px] text-[#4E4B5C]">
               স্মৃতি
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-9 text-[13.5px] font-medium text-[#4E4B5C]">
+          <div className="hidden md:flex items-center gap-8 text-[13.5px] font-medium text-[#4E4B5C]">
             <a href="#walkthrough" className="hover:text-[#151624] transition-colors">
               How it works
             </a>
@@ -79,18 +76,23 @@ export default function HomePage() {
             <a href="#privacy" className="hover:text-[#151624] transition-colors">
               Privacy
             </a>
+            <Link href="/calendar" className="hover:text-[#151624] transition-colors">
+              Calendar
+            </Link>
+            <Link href="/trips" className="hover:text-[#151624] transition-colors">
+              Trips
+            </Link>
           </div>
 
-          <Link
-            href="/listen?demo=1"
-            className="inline-flex items-center gap-2 rounded-full bg-[#151624] hover:bg-[#C94B1A] px-4 py-1.5 text-[12px] font-medium text-[#FAF7F2] transition-colors shrink-0"
+          <SandboxTrigger
+            className="inline-flex items-center gap-2 rounded-full bg-[#151624] hover:bg-[#C94B1A] px-4 py-1.5 text-[12px] font-medium text-[#FAF7F2] transition-colors shrink-0 cursor-pointer"
           >
             <span
               className="breathe-dot inline-block w-1.5 h-1.5 rounded-full bg-[#E56A32]"
               aria-hidden="true"
             />
             <span>Voice-first · Live</span>
-          </Link>
+          </SandboxTrigger>
         </nav>
       </header>
 
@@ -102,7 +104,6 @@ export default function HomePage() {
           aria-labelledby="hero-heading"
           className="hero-ivory-wash relative w-full min-h-[calc(100svh-4rem)] flex items-center py-14 sm:py-20 lg:py-24 overflow-hidden"
         >
-          {/* Delicate blind-embossed Bengali watermark */}
           <span
             aria-hidden="true"
             lang="bn"
@@ -113,7 +114,6 @@ export default function HomePage() {
 
           <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 w-full">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
-              {/* Left: Monumental Editorial Copy */}
               <div className="lg:col-span-7 space-y-8">
                 <div className="hero-rise space-y-5" style={{ animationDelay: "40ms" }}>
                   <p className="font-code text-[11px] tracking-[0.18em] text-[#A83C12] uppercase inline-flex items-center gap-3">
@@ -147,7 +147,6 @@ export default function HomePage() {
                   <HeroActions />
                 </div>
 
-                {/* Minimalist single-line archival metadata strip */}
                 <div
                   className="hero-rise pt-6 border-t border-[#151624]/14 grid grid-cols-3 gap-6 max-w-lg"
                   style={{ animationDelay: "340ms" }}
@@ -181,7 +180,6 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Right: Sculptural Archival Print + Analog Reel-to-Reel Player */}
               <div className="hero-rise lg:col-span-5" style={{ animationDelay: "220ms" }}>
                 <AnalogMemoryDeck />
               </div>
@@ -189,7 +187,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. Nocturnal Poetic Interlude — Deep Ink-Indigo with Serene Harmonic Wave */}
+        {/* 3. Nocturnal Poetic Interlude */}
         <section
           aria-label="Core philosophy"
           className="relative w-full py-24 sm:py-32 night-velvet text-[#F4EFE6] overflow-hidden"
@@ -212,7 +210,6 @@ export default function HomePage() {
             </RevealOnScroll>
           </div>
 
-          {/* Full-bleed whisper-thin animated harmonic wave */}
           <div className="relative w-full overflow-hidden mt-14 h-16 opacity-65" aria-hidden="true">
             <div className="wave-glide flex w-[200%] h-full">
               {[0, 1].map((dup) => (
@@ -247,13 +244,13 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. Editorial Hairline Walkthrough — Warm Ivory */}
+        {/* 4. Pinned 3D GSAP Walkthrough */}
         <EditorialWalkthrough />
 
-        {/* 5. Nocturnal Craft Index — Deep Ink-Indigo (Subtle Sarvam Soul) */}
+        {/* 5. Nocturnal Craft Index — Sarvam Stack */}
         <CraftIndex />
 
-        {/* 6. Dignity & Privacy Ledger — Warm Ivory */}
+        {/* 6. Dignity & Privacy Ledger */}
         <section
           id="privacy"
           aria-labelledby="privacy-heading"
@@ -325,13 +322,16 @@ export default function HomePage() {
             <p className="text-[16px] sm:text-[17px] text-[#ABA8BA] max-w-lg mx-auto leading-relaxed">
               Step into the isolated demo sandbox and experience how Smriti puts real family voices first.
             </p>
-            <div className="pt-2">
-              <Link
-                href="/listen?demo=1"
-                className="cta-pill inline-flex items-center gap-3 rounded-full bg-[#C94B1A] hover:bg-[#E56A32] px-9 py-4 text-[15px] font-medium text-[#FAF7F2]"
-              >
+            <div className="pt-2 flex flex-wrap justify-center gap-4">
+              <SandboxTrigger className="cta-pill inline-flex items-center gap-3 rounded-full bg-[#C94B1A] hover:bg-[#E56A32] px-9 py-4 text-[15px] font-medium text-[#FAF7F2] cursor-pointer">
                 <span>Try Demo Sandbox</span>
                 <span aria-hidden="true">→</span>
+              </SandboxTrigger>
+              <Link
+                href="/open"
+                className="inline-flex items-center gap-2 rounded-full border border-[#F4EFE6]/30 hover:border-[#F4EFE6] px-7 py-4 text-[15px] font-medium text-[#F4EFE6] transition-colors"
+              >
+                Open My Family
               </Link>
             </div>
           </RevealOnScroll>
@@ -346,29 +346,33 @@ export default function HomePage() {
             <span lang="bn" className="font-bangla text-[#E6BF70] mr-2">(স্মৃতি)</span>
             · Call Family More · Sarvam Year-End Hackathon
           </p>
-          <div className="flex items-center gap-7 font-code text-[10.5px] tracking-[0.14em] uppercase">
-            <a href="#walkthrough" className="hover:text-[#F4EFE6] transition-colors">
-              How it works
-            </a>
-            <a href="#craft" className="hover:text-[#F4EFE6] transition-colors">
-              Craft
-            </a>
-            <a href="#privacy" className="hover:text-[#F4EFE6] transition-colors">
-              Privacy
-            </a>
+          <div className="flex flex-wrap items-center gap-6 font-code text-[10.5px] tracking-[0.14em] uppercase">
+            <Link href="/open" className="hover:text-[#F4EFE6] transition-colors">
+              Onboarding
+            </Link>
+            <Link href="/calendar" className="hover:text-[#F4EFE6] transition-colors">
+              Calendar
+            </Link>
+            <Link href="/trips" className="hover:text-[#F4EFE6] transition-colors">
+              Trips
+            </Link>
+            <Link href="/add" className="hover:text-[#F4EFE6] transition-colors">
+              Add Story
+            </Link>
+            <Link href="/settings" className="hover:text-[#F4EFE6] transition-colors">
+              Settings
+            </Link>
           </div>
         </div>
       </footer>
 
-      {/* Restrained floating bottom-right pill */}
-      <Link
-        href="/listen?demo=1"
-        aria-label="Try Smriti demo sandbox"
-        className="cta-pill fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-full bg-[#151624] hover:bg-[#C94B1A] px-5 py-2.5 text-[13px] font-medium text-[#FAF7F2] border border-[#F4EFE6]/18 shadow-[0_12px_30px_-10px_rgba(18,19,36,0.55)]"
+      <SandboxTrigger
+        ariaLabel="Try Smriti demo sandbox"
+        className="cta-pill fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-full bg-[#151624] hover:bg-[#C94B1A] px-5 py-2.5 text-[13px] font-medium text-[#FAF7F2] border border-[#F4EFE6]/18 shadow-[0_12px_30px_-10px_rgba(18,19,36,0.55)] cursor-pointer"
       >
         <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#E56A32]" aria-hidden="true" />
         <span>Try demo</span>
-      </Link>
+      </SandboxTrigger>
     </div>
   );
 }

@@ -104,7 +104,7 @@ export function AnalogMemoryDeck() {
     return () => window.clearInterval(id);
   }, [isPlaying]);
 
-  const active = PLATES[activeIdx];
+  const active = PLATES[activeIdx] ?? PLATES[0]!;
 
   return (
     <div className="relative w-full max-w-[490px] mx-auto lg:ml-auto lg:mr-0">

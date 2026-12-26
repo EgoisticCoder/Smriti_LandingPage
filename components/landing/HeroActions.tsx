@@ -2,17 +2,20 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Loader2 } from "lucide-react";
+import { launchDemoSandbox } from "@/lib/client/session";
 
 interface HeroActionsProps {
-  /**
-   * Optional hook slot to call `POST /api/sandbox` before entering `/listen?demo=1`.
-   */
   onStartSandbox?: () => void | Promise<void>;
 }
 
 export function HeroActions({ onStartSandbox }: HeroActionsProps) {
+  const router = useRouter();
   const [modalOpen, setModalOpen] = useState(false);
   const [tab, setTab] = useState<"create" | "join">("create");
+  const [busy, setBusy] = useState(false);
+  const [errMsg, setErrMsg] = useState<string | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -26,23 +29,49 @@ export function HeroActions({ onStartSandbox }: HeroActionsProps) {
   }, [modalOpen]);
 
   const handleSandboxClick = async () => {
-    if (onStartSandbox) {
-      await onStartSandbox();
+    if (busy) return;
+    setErrMsg(null);
+    setBusy(true);
+    try {
+      if (onStartSandbox) {
+        await onStartSandbox();
+      } else {
+        await launchDemoSandbox();
+      }
+      router.push("/listen?demo=1");
+    } catch (err) {
+      setErrMsg(
+        err instanceof Error
+          ? err.message
+          : "Could not start demo sandbox. Please open /open."
+      );
+    } finally {
+      setBusy(false);
     }
   };
 
   return (
     <>
       <div className="flex flex-wrap items-center gap-6">
-        <Link
-          href="/listen?demo=1"
+        <button
+          type="button"
           onClick={handleSandboxClick}
+          disabled={busy}
           data-sandbox-hook="POST /api/sandbox"
-          className="cta-pill inline-flex items-center gap-3 rounded-full bg-[#C94B1A] hover:bg-[#B84014] px-7 py-3.5 text-[14.5px] font-medium tracking-[0.01em] text-[#FAF7F2]"
+          className="cta-pill inline-flex items-center gap-3 rounded-full bg-[#C94B1A] hover:bg-[#B84014] px-7 py-3.5 text-[14.5px] font-medium tracking-[0.01em] text-[#FAF7F2] disabled:opacity-70 cursor-pointer"
         >
-          <span>Try Demo Sandbox</span>
-          <span aria-hidden="true">→</span>
-        </Link>
+          {busy ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <span>Preparing sandbox…</span>
+            </>
+          ) : (
+            <>
+              <span>Try Demo Sandbox</span>
+              <span aria-hidden="true">→</span>
+            </>
+          )}
+        </button>
 
         <button
           type="button"
@@ -53,7 +82,15 @@ export function HeroActions({ onStartSandbox }: HeroActionsProps) {
         </button>
       </div>
 
-      {/* Calm archival linen dialog stub */}
+      {errMsg ? (
+        <p
+          role="alert"
+          className="mt-3 max-w-md rounded-md border border-[#C94B1A]/35 bg-[#FFF5ED] px-3.5 py-2 text-xs text-[#8C310C]"
+        >
+          {errMsg}
+        </p>
+      ) : null}
+
       {modalOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#121324]/70 backdrop-blur-sm"
@@ -117,10 +154,7 @@ export function HeroActions({ onStartSandbox }: HeroActionsProps) {
             {tab === "create" ? (
               <div className="space-y-4 text-[14.5px] leading-relaxed text-[#4E4B5C]">
                 <p>
-                  Begin an isolated family archive with private signed media links and human-confirmed captions.
-                </p>
-                <p className="font-code text-[11px] bg-[#ECE4D7] border border-[#151624]/10 rounded-[4px] px-3.5 py-2.5 text-[#151624]">
-                  Stub route: /open?mode=create
+                  Begin an isolated family archive with private signed media links, EXIF stripping, multi-voice stories, and Co-Admin invites.
                 </p>
                 <Link
                   href="/open?mode=create"
@@ -133,9 +167,6 @@ export function HeroActions({ onStartSandbox }: HeroActionsProps) {
               <div className="space-y-4 text-[14.5px] leading-relaxed text-[#4E4B5C]">
                 <p>
                   Have an invite code or a 48-hour reply link from a relative? Step into your family circle in seconds.
-                </p>
-                <p className="font-code text-[11px] bg-[#ECE4D7] border border-[#151624]/10 rounded-[4px] px-3.5 py-2.5 text-[#151624]">
-                  Stub route: /open?mode=join
                 </p>
                 <Link
                   href="/open?mode=join"

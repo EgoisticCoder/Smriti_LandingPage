@@ -1,7 +1,13 @@
 import React from "react";
 import { RevealOnScroll } from "./RevealOnScroll";
 
-const CAPABILITIES = [
+const CAPABILITIES: Array<{
+  num: string;
+  name: string;
+  role: string;
+  detail: string;
+  planned?: boolean;
+}> = [
   {
     num: "01",
     name: "Dictate",
@@ -35,9 +41,8 @@ const CAPABILITIES = [
   {
     num: "06",
     name: "Sarvam Prism",
-    role: "Verification · Planned",
-    detail: "Post-answer verification step (planned check calibrated on test questions).",
-    planned: true,
+    role: "Grounding Gate",
+    detail: "Live System-1 verification (/v2/systemone) checking drafted answers against confirmed stories and speaker metadata.",
   },
 ];
 
